@@ -1,0 +1,57 @@
+# Category rules for filtering Wolt retail venues down to the target
+# B2B lead list: grocery/minimarket, supermarket, butcher, fish, alcohol.
+#
+# Each venue coming from the retail feed carries:
+#   product_line  e.g. "grocery", "alcohol", "general_merchandise"
+#   tags          free-text list, mixed Hebrew/English (e.g. ["fish", "kosher"])
+#   name          e.g. "Didi Dag | kosher"
+# plus, after enrichment, secondary_product_line (e.g. "supermarket").
+#
+# A venue matches a category when its product_line is in `product_lines`
+# (or product_lines is empty) AND any of its tags/name matches `tag_any`
+# or `name_any` (case-insensitive regex). Order matters: the first matching
+# category in this list becomes the venue's primary `category`; every match
+# is recorded in `categories`. Edit freely — the rules are deliberately data.
+
+categories:
+  - key: alcohol
+    label_he: "חנות משקאות / אלכוהול"
+    product_lines: [alcohol, grocery]
+    tag_any: ['^alcohol$', '^wine$', '^beer$', '^spirits?$', '^liquor$']
+    name_any: ['\bwine\b', '\bliquor\b', '\balcohol\b', '\bcellar\b', 'משקאות', 'יינות', 'יין\b', 'אלכוהול', 'וויני', 'וינרי']
+
+  - key: fish
+    label_he: "חנות דגים"
+    product_lines: [grocery]
+    tag_any: ['^fish$', '^seafood$', '^shellfish$']
+    name_any: ['\bfish\b', 'seafood', '\bdag\b', 'דגים', 'דגי\b', '\bדג\b', 'הדייג', 'דייג', 'מעדני ים']
+
+  - key: butcher
+    label_he: "קצבייה / אטליז"
+    product_lines: [grocery]
+    tag_any: ['^meat$', '^butcher', '^steak', '^chicken$', '^poultry$', '^beef$', '^lamb$']
+    name_any: ['\bbutcher', '\bmeat\b', 'meatman', 'atliz', 'katzav', 'קצב', 'אטליז', 'בשר', 'מעדני בשר', 'מיטמרקט', 'meat ']
+
+  - key: supermarket
+    label_he: "סופרמרקט"
+    product_lines: [grocery]
+    tag_any: ['^supermarket$']
+    name_any: ['supermarket', 'super ', 'hyper', 'סופרמרקט', 'סופר ', 'היפר', 'מגה\b']
+
+  - key: grocery
+    label_he: "מכולת / מרכול / מינימרקט"
+    product_lines: [grocery]
+    # Fallback bucket for the remaining grocery/minimarket venues.
+    tag_any: ['^grocery$', '^groceries$', '^convenience store$', '^minimarket$', '^milk$', '^deli$']
+    name_any: ['grocery', 'market', 'minimarket', 'mini market', 'convenience', 'deli\b', 'מכולת', 'מרכול', 'מינימרקט', 'מרט\b', 'קולבו', 'צרכני']
+
+# Venues whose product_line is one of these are never food-retail leads even
+# if a stray tag matches (e.g. a florist tagged "deli"). Applied before rules.
+exclude_product_lines:
+  - pharmacy
+  - florist
+  - pet_supply
+  - electronics
+  - home_and_diy
+  - toys_games_and_kids
+  - health_and_beauty

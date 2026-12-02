@@ -1,0 +1,41 @@
+{
+ "category": {
+  "name": "דגים טריים",
+  "slug": "menucategory-4"
+ },
+ "items": [
+  {
+   "id": "6553280f1f54780038351cfb",
+   "name": "זנבות סלמון",
+   "price": 15000,
+   "barcode_gtin": "7290000000017",
+   "sell_by_weight_config": {
+    "grams_per_step": 1000,
+    "input_type": "grams",
+    "price_per_kg": 15000,
+    "net_price_per_kg": null
+   }
+  },
+  {
+   "id": "64c90856474c522263b11746",
+   "name": "בר-ים | 1.5 ק״ג",
+   "price": 27000,
+   "barcode_gtin": null,
+   "sell_by_weight_config": null
+  },
+  {
+   "id": "64c90856474c522263b11764",
+   "name": "מוסר ים | כ-1.5 קילו",
+   "price": 27000,
+   "barcode_gtin": null,
+   "sell_by_weight_config": null
+  },
+  {
+   "id": "64c90856474c522263b117cc",
+   "name": "לוקוס טרי | כ 1.5 קילו",
+   "price": 30000,
+   "barcode_gtin": null,
+   "sell_by_weight_config": null
+  }
+ ]
+}

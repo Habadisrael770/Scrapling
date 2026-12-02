@@ -1,0 +1,55 @@
+{
+ "venue": {
+  "id": "625c0ff3bd3bdb74bda06acb",
+  "name": "Didi Dag | kosher",
+  "address": "אבן גבירול 138",
+  "post_code": "6296602",
+  "phone": "+97236049566",
+  "website": "https://wolt.com/en",
+  "product_line": "grocery",
+  "secondary_product_line": null,
+  "brand_slug": "didi-dag",
+  "brand_name": "Didi Dag",
+  "opening_times_schedule": [
+   {
+    "day": "Monday",
+    "formatted_times": "09:00–18:30"
+   },
+   {
+    "day": "Tuesday",
+    "formatted_times": "09:00–18:30"
+   },
+   {
+    "day": "Wednesday",
+    "formatted_times": "09:00–18:30"
+   },
+   {
+    "day": "Thursday",
+    "formatted_times": "09:00–18:30"
+   },
+   {
+    "day": "Friday",
+    "formatted_times": "09:00–14:00"
+   },
+   {
+    "day": "Saturday",
+    "formatted_times": "Closed"
+   },
+   {
+    "day": "Sunday",
+    "formatted_times": "Closed"
+   }
+  ],
+  "merchant": {
+   "id": "625c09f5e8f4cb7b107c24ce",
+   "name": "דידי דג שיווק דגים 2006 בע״מ",
+   "business_id": "513904920",
+   "street_address": "אבן גבירול 138",
+   "city": "תל אביב",
+   "post_code": "6296602",
+   "country": "Israel"
+  },
+  "share_url": "https://wolt.com/he/isr/tel-aviv/venue/didi-dag",
+  "city": "TLV - Herzliya area"
+ }
+}
