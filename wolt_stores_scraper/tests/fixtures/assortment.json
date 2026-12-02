@@ -1,0 +1,20 @@
+{
+ "assortment_id": "625c1100ceda4a0d4b082343",
+ "categories": [
+  {
+   "id": "9cf5c27a8dcb588b3005d6aa",
+   "name": "שימו לב 💙",
+   "slug": "menucategory-2"
+  },
+  {
+   "id": "4a84511ac67db96b5fc2301f",
+   "name": "דגים טריים",
+   "slug": "menucategory-4"
+  },
+  {
+   "id": "fee79b0bdb3d6e7ec4daec02",
+   "name": "פילה דגים טריים",
+   "slug": "menucategory-5"
+  }
+ ]
+}

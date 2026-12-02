@@ -1,0 +1,37 @@
+# Chain / franchise detection. A venue flagged is_chain is a big retailer that
+# already has (or doesn't need) its own online store, so it ranks lower as a
+# lead. Independent shops are the targets.
+#
+# A venue is a chain if: its brand_slug is set (Wolt groups franchise branches
+# under a brand), OR its name matches one of the regexes below, OR the same
+# normalised name stem appears at >= `stem_threshold` distinct venues in the run.
+
+stem_threshold: 3
+
+name_patterns:
+  - 'shufersal|שופרסל'
+  - 'rami levy|rami levi|רמי לוי'
+  - 'victory|ויקטורי'
+  - 'yochananof|yohananof|יוחננוף'
+  - 'tiv ?taam|טיב ?טעם'
+  - 'osher ?ad|אושר ?עד'
+  - 'hatzi hinam|half price|חצי חינם'
+  - 'mega\b|מגה בעיר|מגה\b'
+  - 'am:?pm|אcorp|אם:?פם|א.?מ.?פ.?מ'
+  - 'tifand|t" ?and|טיפ ?טיפ|tipofam'
+  - "yeinot bitan|יינות ביתן"
+  - 'carrefour|קרפור'
+  - 'super ?pharm|סופר ?פארם'
+  - 'super ?yuda|סופר ?יודה'
+  - 'super ?dosh|סופר ?דוש'
+  - 'quik|quick ?market|קוויק'
+  - 'dor ?alon|alonit|דור ?אלון|אלונית'
+  - 'yellow\b|יילו'
+  - 'paz ?yellow|פז'
+  - 'seven ?eleven|7 ?eleven|7 ?express'
+  - 'wolt market'
+  - 'stop ?market|סטופ ?מרקט'
+  - 'maayan 2000|מעיין 2000'
+  - 'keshet ?teamim|קשת ?טעמים'
+  - 'machsanei (ha)?shuk|מחסני השוק'
+  - "zol ?beshefa|זול ?בשפע"

@@ -1,0 +1,117 @@
+# Coordinate grid covering Wolt's Israeli service areas.
+#
+# Each area has a centre (lat, lon) plus a radius and a step, both in km.
+# The scraper expands every area into a square lattice of points spaced
+# `step_km` apart, clipped to a circle of `radius_km` around the centre.
+# One `pages/retail` call per point returns every venue that delivers there,
+# so a coarse grid (step 4 km) already covers a metro area; venues are
+# de-duplicated by Wolt venue id across points.
+#
+# Centres and slugs come from Wolt's own city list
+# (GET https://restaurant-api.wolt.com/v1/cities, ISR). Run
+# `python -m wolt_scraper refresh-grid` to regenerate the `areas` block below
+# from the live list (it preserves radius_km / step_km where already set).
+
+defaults:
+  radius_km: 6
+  step_km: 4
+
+# A tiny area used for the committed sample run and the smoke tests:
+# three widely separated city centres, one point each.
+sample:
+  radius_km: 0
+  step_km: 4
+  points:
+    - { lat: 32.0872, lon: 34.7870, label: "Tel Aviv - Dizengoff" }
+    - { lat: 32.8100, lon: 35.0418, label: "Haifa centre" }
+    - { lat: 31.2505, lon: 34.7905, label: "Beer Sheva centre" }
+
+areas:
+  tel-aviv:        { name: "TLV - Herzliya area",         lat: 32.0872, lon: 34.7870, radius_km: 9, step_km: 4 }
+  hasharon:        { name: "Hasharon area",               lat: 32.2502, lon: 34.9310, radius_km: 9, step_km: 4 }
+  petah-tikva:     { name: "Petah Tikva - Bik'at Ono",    lat: 32.0889, lon: 34.8861, radius_km: 6, step_km: 4 }
+  rishon-lezion-hashfela-area: { name: "Rishon Lezion & Hashfela area", lat: 31.9243, lon: 34.7990, radius_km: 9, step_km: 4 }
+  haifa:           { name: "Haifa & HaKrayot",            lat: 32.8100, lon: 35.0418, radius_km: 9, step_km: 4 }
+  acre-nahariya-area: { name: "Acre - Nahariya Area",     lat: 32.9710, lon: 35.1004, radius_km: 8, step_km: 4 }
+  jerusalem:       { name: "Jerusalem",                   lat: 31.7719, lon: 35.2070, radius_km: 8, step_km: 4 }
+  beer-sheva:      { name: "Beer Sheva",                  lat: 31.2505, lon: 34.7905, radius_km: 7, step_km: 4 }
+  ashdod-and-lachish-area: { name: "Ashdod and Lachish Area", lat: 31.7146, lon: 34.7252, radius_km: 8, step_km: 4 }
+  ashkelon:        { name: "Ashkelon",                    lat: 31.6692, lon: 34.5742, radius_km: 6, step_km: 4 }
+  modiin:          { name: "Modi'in",                     lat: 31.8998, lon: 35.0054, radius_km: 6, step_km: 4 }
+  pardes-hanna:    { name: "Pardes Hanna - Hadera area",  lat: 32.4609, lon: 34.9699, radius_km: 7, step_km: 4 }
+  afula-emek-yizrael-area: { name: "Afula & Emek Yizrael area", lat: 32.6078, lon: 35.2901, radius_km: 7, step_km: 4 }
+  beit-shemesh-area: { name: "Beit Shemesh Area",         lat: 31.7499, lon: 34.9888, radius_km: 6, step_km: 4 }
+  nazareth---nof-hagalil-area: { name: "Nazareth - Nof Hagalil area", lat: 32.7072, lon: 35.3024, radius_km: 7, step_km: 4 }
+  tiberias-area:   { name: "Tiberias Area",               lat: 32.7922, lon: 35.5300, radius_km: 6, step_km: 4 }
+  karmiel-area:    { name: "Karmiel area",                lat: 32.9163, lon: 35.2953, radius_km: 6, step_km: 4 }
+  eilat:           { name: "Eilat",                       lat: 29.5489, lon: 34.9523, radius_km: 5, step_km: 4 }
+  netivot-sderot-area: { name: "Netivot - Sderot area",   lat: 31.4835, lon: 34.5912, radius_km: 7, step_km: 4 }
+  dimona-area:     { name: "Dimona Area",                 lat: 31.0515, lon: 34.9949, radius_km: 5, step_km: 4 }
+  beit-shean-area: { name: "Beit She'an Area",            lat: 32.4975, lon: 35.4976, radius_km: 5, step_km: 4 }
+  kiryat-shmona-area: { name: "Kiryat Shmona area",       lat: 33.2222, lon: 35.5977, radius_km: 5, step_km: 4 }
+  maalot-tarshiha-area: { name: "Ma'alot Tarshiha Area",  lat: 33.0165, lon: 35.2764, radius_km: 5, step_km: 4 }
+  rosh-pinna---zefat-area: { name: "Rosh Pinna - Zefat area", lat: 32.9673, lon: 35.5023, radius_km: 6, step_km: 4 }
+  sakhnin-area:    { name: "Sakhnin area",                lat: 32.8636, lon: 35.3017, radius_km: 5, step_km: 4 }
+  mevaseret-zion-area: { name: "Mevaseret Zion Area",     lat: 31.8063, lon: 35.1087, radius_km: 4, step_km: 4 }
+  yokneam:         { name: "Yokneam - Tivon area",        lat: 32.6848, lon: 35.1282, radius_km: 5, step_km: 4 }
+
+# Hebrew city/area label per Wolt city slug, used as the `city_he` fallback
+# when a specific town name can't be read from the venue address.
+city_names:
+  tel-aviv: "תל אביב והסביבה"
+  hasharon: "השרון"
+  petah-tikva: "פתח תקווה והסביבה"
+  rishon-lezion-hashfela-area: "ראשון לציון והשפלה"
+  haifa: "חיפה והקריות"
+  acre-nahariya-area: "עכו ונהריה"
+  jerusalem: "ירושלים"
+  beer-sheva: "באר שבע"
+  ashdod-and-lachish-area: "אשדוד ולכיש"
+  ashkelon: "אשקלון"
+  modiin: "מודיעין"
+  pardes-hanna: "פרדס חנה וחדרה"
+  afula-emek-yizrael-area: "עפולה ועמק יזרעאל"
+  beit-shemesh-area: "בית שמש"
+  nazareth---nof-hagalil-area: "נצרת ונוף הגליל"
+  tiberias-area: "טבריה"
+  karmiel-area: "כרמיאל"
+  eilat: "אילת"
+  netivot-sderot-area: "נתיבות ושדרות"
+  dimona-area: "דימונה"
+  beit-shean-area: "בית שאן"
+  kiryat-shmona-area: "קריית שמונה"
+  maalot-tarshiha-area: "מעלות תרשיחא"
+  rosh-pinna---zefat-area: "ראש פינה וצפת"
+  sakhnin-area: "סכנין"
+  mevaseret-zion-area: "מבשרת ציון"
+  yokneam: "יקנעם וטבעון"
+
+# Region grouping (Hebrew) for the lead list, keyed by city slug.
+regions:
+  tel-aviv: "גוש דן"
+  petah-tikva: "גוש דן"
+  rishon-lezion-hashfela-area: "גוש דן והשפלה"
+  hasharon: "השרון"
+  pardes-hanna: "השרון"
+  haifa: "חיפה והקריות"
+  acre-nahariya-area: "חיפה והקריות"
+  karmiel-area: "הגליל"
+  sakhnin-area: "הגליל"
+  maalot-tarshiha-area: "הגליל"
+  kiryat-shmona-area: "הגליל"
+  rosh-pinna---zefat-area: "הגליל"
+  nazareth---nof-hagalil-area: "הגליל"
+  tiberias-area: "הגליל"
+  afula-emek-yizrael-area: "עמק יזרעאל"
+  yokneam: "עמק יזרעאל"
+  beit-shean-area: "עמק יזרעאל"
+  jerusalem: "ירושלים והסביבה"
+  beit-shemesh-area: "ירושלים והסביבה"
+  mevaseret-zion-area: "ירושלים והסביבה"
+  modiin: "ירושלים והסביבה"
+  beer-sheva: "הנגב"
+  dimona-area: "הנגב"
+  netivot-sderot-area: "הנגב"
+  ashkelon: "הדרום"
+  ashdod-and-lachish-area: "הדרום"
+  eilat: "אילת"
