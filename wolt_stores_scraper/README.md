@@ -107,7 +107,49 @@ Sheva), with the **phone column blanked** because this repository is public (the
 tool collects phones locally; run without `--redact-phones` for your own copy).
 `samples/summary.md` has the per-category and per-city counts.
 
-<!-- SUMMARY_PLACEHOLDER -->
+### Sample-run results (3 points: Tel Aviv, Haifa, Beer Sheva)
+
+- סה״כ עסקים / total venues: **294**
+- עצמאיים / independent: **118**
+- רשתות / chains: **176**
+
+## לפי קטגוריה / by category
+
+| קטגוריה | כמות |
+|---|---|
+| חנות משקאות / אלכוהול | 97 |
+| מכולת / מרכול / מינימרקט | 96 |
+| קצבייה / אטליז | 42 |
+| חנות דגים | 30 |
+| סופרמרקט | 29 |
+
+## לפי עיר / by city
+
+| עיר | כמות |
+|---|---|
+| תל אביב | 96 |
+| תל אביב והסביבה | 75 |
+| חיפה והקריות | 24 |
+| באר שבע | 17 |
+| חיפה | 16 |
+| רמת גן | 14 |
+| גבעתיים | 13 |
+| יהוד | 6 |
+| הרצליה | 6 |
+| רמת השרון | 4 |
+| שדרות | 4 |
+| קרית מוצקין | 3 |
+| ירושלים | 3 |
+| קרית ביאליק | 2 |
+| בני ברק | 2 |
+| טירת כרמל | 2 |
+| תל אביב יפו | 2 |
+| קרית אתא | 1 |
+| קרית ים | 1 |
+| קריית ביאליק | 1 |
+| קריית מוצקין | 1 |
+| קריית ים | 1 |
+
 
 ### Not included (deliberately)
 - **10bis** (restaurant-centric) and **Cibus/Pluxee** (venue directory needs an
